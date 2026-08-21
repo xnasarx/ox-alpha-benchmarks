@@ -13,7 +13,7 @@ tasks:
     description: "Clone upstream repos to D:/Projects/_upstream (SWE-bench, mini-swe-agent, LiveCodeBench)"
     verify: "python -c \"import pathlib; [assert pathlib.Path(p).exists() for p in []] if False else all(pathlib.Path(p).exists() for p in ['D:/Projects/_upstream/SWE-bench/.git','D:/Projects/_upstream/mini-swe-agent/.git','D:/Projects/_upstream/LiveCodeBench/.git']) or (_ for _ in ()).throw(AssertionError())\""
     risk: P2
-    status: failing
+    status: passing
     allure: { severity: normal, categories: ["infra"] }
   - id: 3
     description: "Create venv + install deps (openai, pytest, ruff); upstream harness deps per repo"
