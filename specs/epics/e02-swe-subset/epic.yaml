@@ -1,8 +1,12 @@
 id: e02
 slug: swe-subset
 title: "SWE-Bench Verified subset-50 evaluation"
+status: cancelled
+cancel_reason: >
+  User decision 2026-08-21: LiveCodeBench consumed enough wall time; SWE-Bench
+  scope cut before rollouts began. No API spend, no partial artifacts.
 stories:
   - id: e02s01
-    title: "Seeded-random 50-instance subset + mini-swe-agent rollouts + grading (planned; not yet detailed)"
+    title: "Seeded-random 50-instance subset + mini-swe-agent rollouts + grading"
     bcps: 5
-    status: failing
+    status: cancelled

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ox-alpha · LiveCodeBench v6 Report</title>
+<style>
+  :root { --bg:#0b1020; --panel:#131a30; --line:#243052; --tx:#e7ecff; --mut:#93a0c4; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--tx); font:15px/1.55 'Segoe UI',system-ui,sans-serif; padding:32px; }
+  .wrap { max-width:980px; margin:0 auto; }
+  h1 { font-size:26px; letter-spacing:-.5px; } h1 span { color:#a78bfa; }
+  .sub { color:var(--mut); margin:6px 0 24px; }
+  .stats { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:26px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 22px; min-width:150px; }
+  .stat .n { font-size:34px; font-weight:700; color:#a78bfa; }
+  .stat .l { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+  h2 { font-size:17px; margin:30px 0 12px; color:var(--tx); }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  td, th { padding:10px 14px; border-bottom:1px solid var(--line); text-align:left; font-size:14px; }
+  th { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-weight:600; }
+  .track { background:#0d1329; height:10px; border-radius:6px; min-width:180px; }
+  .fill { height:100%; border-radius:6px; }
+  .tag { font-size:11px; padding:2px 8px; border-radius:99px; }
+  .meas { background:#a78bfa22; color:#c4b5fd; border:1px solid #a78bfa55; }
+  .vend { background:#33415566; color:#94a3b8; border:1px solid #475569; }
+  .cards { display:flex; gap:14px; flex-wrap:wrap; }
+  .card { flex:1; min-width:140px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center; }
+  .card .k { color:var(--mut); text-transform:uppercase; font-size:11px; letter-spacing:1px; }
+  .card .v { font-size:28px; font-weight:700; margin:4px 0; }
+  .card .s { color:var(--mut); font-size:13px; }
+  .controls { display:flex; gap:8px; margin:10px 0; flex-wrap:wrap; }
+  button { background:var(--panel); color:var(--tx); border:1px solid var(--line); border-radius:99px; padding:6px 14px; cursor:pointer; font-size:13px; }
+  button.on { border-color:#a78bfa; color:#c4b5fd; }
+  input { background:var(--panel); border:1px solid var(--line); color:var(--tx); border-radius:99px; padding:6px 14px; font-size:13px; width:200px; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:99px; }
+  .P { background:#22c55e22; color:#86efac; } .F { background:#ef444422; color:#fca5a5; }
+  .e { color:#22c55e; } .m { color:#f59e0b; } .h { color:#ef4444; }
+  .note { background:var(--panel); border:1px solid var(--line); border-left:3px solid #f59e0b; border-radius:10px; padding:14px 18px; color:var(--mut); margin-top:26px; font-size:13.5px; }
+  footer { color:var(--mut); font-size:12px; margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ox-alpha <span>·</span> LiveCodeBench release_v6</h1>
+  <div class="sub">Independent evaluation · greedy decoding · n=1 · sequential · generated 2026-08-21 20:20 UTC</div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">28.0%</div><div class="l">pass@1</div></div>
+    <div class="stat"><div class="n">49<small style="font-size:16px;color:var(--mut)"> / 175</small></div><div class="l">problems solved</div></div>
+    <div class="stat"><div class="n">$0</div><div class="l">inference cost</div></div>
+    <div class="stat"><div class="n" style="color:#86efac">0</div><div class="l">generation errors</div></div>
+  </div>
+
+  <h2>Score by difficulty</h2>
+  <div class="cards"><div class="card"><div class="k">easy</div><div class="v" style="color:#22c55e">51.2%</div><div class="s">22 / 43</div></div><div class="card"><div class="k">medium</div><div class="v" style="color:#f59e0b">30.8%</div><div class="s">16 / 52</div></div><div class="card"><div class="k">hard</div><div class="v" style="color:#ef4444">13.8%</div><div class="s">11 / 80</div></div></div>
+
+  <h2>Published context — LiveCodeBench</h2>
+  <table>
+    <tr><th>Model</th><th>pass@1</th><th style="width:40%"></th><th>source</th></tr>
+    <tr><td>DeepSeek V4-Pro-Max</td><td class="num">93.5%</td><td><div class="track"><div class="fill" style="width:93.5%;background:#334155"></div></div></td><td><span class="tag vend">vendor-reported</span></td></tr><tr><td>DeepSeek V4-Flash (Think-Max)</td><td class="num">91.6%</td><td><div class="track"><div class="fill" style="width:91.6%;background:#334155"></div></div></td><td><span class="tag vend">vendor-reported</span></td></tr><tr><td>DeepSeek V4-Flash (Think-High)</td><td class="num">88.4%</td><td><div class="track"><div class="fill" style="width:88.4%;background:#334155"></div></div></td><td><span class="tag vend">vendor-reported</span></td></tr><tr><td>DeepSeek V4-Flash (Non-Think)</td><td class="num">55.2%</td><td><div class="track"><div class="fill" style="width:55.2%;background:#334155"></div></div></td><td><span class="tag vend">vendor-reported</span></td></tr><tr><td>ox-alpha (this harness)</td><td class="num">28.0%</td><td><div class="track"><div class="fill" style="width:28.0%;background:#a78bfa"></div></div></td><td><span class="tag meas">measured</span></td></tr>
+  </table>
+
+  <h2>Per-problem results</h2>
+  <div class="controls">
+    <input id="q" placeholder="filter id…" oninput="draw()">
+    <button class="on" data-f="all" onclick="setF('all',this)">all</button>
+    <button data-f="passed" onclick="setF('passed',this)">passed</button>
+    <button data-f="failed" onclick="setF('failed',this)">failed</button>
+    <button data-f="easy" onclick="setF('easy',this)">easy</button>
+    <button data-f="medium" onclick="setF('medium',this)">medium</button>
+    <button data-f="hard" onclick="setF('hard',this)">hard</button>
+  </div>
+  <table id="tbl"></table>
+
+  <div class="note">
+    <strong>Reading this honestly.</strong> Vendor numbers come from each lab's own
+    harness and windows; ours is an independent minimal evaluator on release_v6
+    (greedy, single attempt, subprocess timeout 20 s/test). Cross-harness deltas of
+    a few points are normal — treat this as one measurement, not ground truth.
+  </div>
+
+  <footer>ox-alpha-benchmarks · harness source in <code>scripts/</code> and <code>oxbench/</code> · raw data in <code>results/lcb/latest.json</code></footer>
+</div>
+<script>
+const DATA = [{"id": "abc387_b", "difficulty": "easy", "status": "passed"}, {"id": "abc387_f", "difficulty": "hard", "status": "passed"}, {"id": "abc387_a", "difficulty": "easy", "status": "passed"}, {"id": "abc387_c", "difficulty": "medium", "status": "passed"}, {"id": "abc388_d", "difficulty": "medium", "status": "passed"}, {"id": "abc388_b", "difficulty": "easy", "status": "failed"}, {"id": "abc388_g", "difficulty": "hard", "status": "failed"}, {"id": "abc388_c", "difficulty": "medium", "status": "passed"}, {"id": "abc388_a", "difficulty": "easy", "status": "passed"}, {"id": "abc388_f", "difficulty": "hard", "status": "failed"}, {"id": "abc388_e", "difficulty": "hard", "status": "passed"}, {"id": "abc389_d", "difficulty": "medium", "status": "passed"}, {"id": "abc389_b", "difficulty": "easy", "status": "passed"}, {"id": "abc389_a", "difficulty": "easy", "status": "passed"}, {"id": "abc389_g", "difficulty": "hard", "status": "failed"}, {"id": "abc389_f", "difficulty": "hard", "status": "failed"}, {"id": "abc389_e", "difficulty": "hard", "status": "failed"}, {"id": "abc390_e", "difficulty": "hard", "status": "passed"}, {"id": "abc390_g", "difficulty": "hard", "status": "failed"}, {"id": "abc390_a", "difficulty": "easy", "status": "passed"}, {"id": "abc390_b", "difficulty": "easy", "status": "passed"}, {"id": "abc390_d", "difficulty": "medium", "status": "failed"}, {"id": "abc390_f", "difficulty": "hard", "status": "passed"}, {"id": "abc390_c", "difficulty": "medium", "status": "passed"}, {"id": "abc391_d", "difficulty": "medium", "status": "failed"}, {"id": "abc391_f", "difficulty": "hard", "status": "failed"}, {"id": "abc391_a", "difficulty": "easy", "status": "passed"}, {"id": "abc391_e", "difficulty": "hard", "status": "failed"}, {"id": "abc391_g", "difficulty": "hard", "status": "failed"}, {"id": "abc391_b", "difficulty": "easy", "status": "passed"}, {"id": "abc392_a", "difficulty": "easy", "status": "passed"}, {"id": "abc392_g", "difficulty": "hard", "status": "passed"}, {"id": "abc392_b", "difficulty": "easy", "status": "passed"}, {"id": "abc392_d", "difficulty": "medium", "status": "failed"}, {"id": "abc392_f", "difficulty": "hard", "status": "failed"}, {"id": "abc392_c", "difficulty": "medium", "status": "failed"}, {"id": "abc393_a", "difficulty": "easy", "status": "passed"}, {"id": "abc393_f", "difficulty": "hard", "status": "failed"}, {"id": "abc393_e", "difficulty": "hard", "status": "failed"}, {"id": "abc393_d", "difficulty": "hard", "status": "passed"}, {"id": "abc393_b", "difficulty": "easy", "status": "passed"}, {"id": "abc394_c", "difficulty": "medium", "status": "failed"}, {"id": "abc394_b", "difficulty": "easy", "status": "passed"}, {"id": "abc394_f", "difficulty": "hard", "status": "failed"}, {"id": "abc394_a", "difficulty": "easy", "status": "passed"}, {"id": "abc394_g", "difficulty": "hard", "status": "failed"}, {"id": "abc394_d", "difficulty": "medium", "status": "passed"}, {"id": "abc394_e", "difficulty": "hard", "status": "failed"}, {"id": "abc395_c", "difficulty": "medium", "status": "passed"}, {"id": "abc395_f", "difficulty": "hard", "status": "passed"}, {"id": "abc395_b", "difficulty": "easy", "status": "failed"}, {"id": "abc395_a", "difficulty": "easy", "status": "passed"}, {"id": "abc395_e", "difficulty": "hard", "status": "passed"}, {"id": "abc396_g", "difficulty": "hard", "status": "passed"}, {"id": "abc396_c", "difficulty": "medium", "status": "passed"}, {"id": "abc396_f", "difficulty": "hard", "status": "failed"}, {"id": "abc396_b", "difficulty": "easy", "status": "failed"}, {"id": "abc396_e", "difficulty": "hard", "status": "failed"}, {"id": "abc396_d", "difficulty": "medium", "status": "passed"}, {"id": "abc396_a", "difficulty": "easy", "status": "passed"}, {"id": "abc397_d", "difficulty": "hard", "status": "failed"}, {"id": "abc397_f", "difficulty": "hard", "status": "failed"}, {"id": "abc397_c", "difficulty": "medium", "status": "passed"}, {"id": "abc397_g", "difficulty": "hard", "status": "failed"}, {"id": "abc397_e", "difficulty": "hard", "status": "failed"}, {"id": "abc397_a", "difficulty": "easy", "status": "passed"}, {"id": "abc397_b", "difficulty": "medium", "status": "passed"}, {"id": "abc398_f", "difficulty": "hard", "status": "failed"}, {"id": "abc398_b", "difficulty": "medium", "status": "passed"}, {"id": "abc398_d", "difficulty": "hard", "status": "passed"}, {"id": "abc398_a", "difficulty": "easy", "status": "passed"}, {"id": "abc398_c", "difficulty": "medium", "status": "passed"}, {"id": "abc398_g", "difficulty": "hard", "status": "failed"}, {"id": "abc399_e", "difficulty": "hard", "status": "failed"}, {"id": "abc399_d", "difficulty": "medium", "status": "failed"}, {"id": "abc399_a", "difficulty": "easy", "status": "passed"}, {"id": "abc399_c", "difficulty": "medium", "status": "passed"}, {"id": "abc399_f", "difficulty": "hard", "status": "passed"}, {"id": "abc399_b", "difficulty": "easy", "status": "failed"}, {"id": "abc400_c", "difficulty": "medium", "status": "passed"}, {"id": "abc400_d", "difficulty": "medium", "status": "failed"}, {"id": "abc400_a", "difficulty": "easy", "status": "passed"}, {"id": "abc400_b", "difficulty": "easy", "status": "passed"}, {"id": "abc400_e", "difficulty": "hard", "status": "failed"}, {"id": "abc400_g", "difficulty": "hard", "status": "failed"}, {"id": "arc190_c", "difficulty": "hard", "status": "failed"}, {"id": "arc190_a", "difficulty": "hard", "status": "failed"}, {"id": "arc190_d", "difficulty": "hard", "status": "failed"}, {"id": "arc191_d", "difficulty": "hard", "status": "failed"}, {"id": "arc191_c", "difficulty": "hard", "status": "failed"}, {"id": "arc191_a", "difficulty": "medium", "status": "failed"}, {"id": "arc192_e", "difficulty": "hard", "status": "failed"}, {"id": "arc192_b", "difficulty": "hard", "status": "failed"}, {"id": "arc192_d", "difficulty": "hard", "status": "failed"}, {"id": "arc192_a", "difficulty": "medium", "status": "failed"}, {"id": "arc193_b", "difficulty": "hard", "status": "failed"}, {"id": "arc193_a", "difficulty": "hard", "status": "failed"}, {"id": "arc193_d", "difficulty": "hard", "status": "failed"}, {"id": "arc194_c", "difficulty": "hard", "status": "failed"}, {"id": "arc194_b", "difficulty": "hard", "status": "failed"}, {"id": "arc194_e", "difficulty": "hard", "status": "failed"}, {"id": "arc194_a", "difficulty": "medium", "status": "failed"}, {"id": "arc194_d", "difficulty": "hard", "status": "failed"}, {"id": "arc195_e", "difficulty": "hard", "status": "failed"}, {"id": "arc195_b", "difficulty": "hard", "status": "failed"}, {"id": "arc195_c", "difficulty": "hard", "status": "failed"}, {"id": "arc195_d", "difficulty": "hard", "status": "failed"}, {"id": "arc195_a", "difficulty": "medium", "status": "passed"}, {"id": "arc196_b", "difficulty": "hard", "status": "failed"}, {"id": "arc196_c", "difficulty": "hard", "status": "failed"}, {"id": "arc196_a", "difficulty": "hard", "status": "failed"}, {"id": "arc196_d", "difficulty": "hard", "status": "failed"}, {"id": "3708", "difficulty": "easy", "status": "failed"}, {"id": "3677", "difficulty": "medium", "status": "failed"}, {"id": "3720", "difficulty": "medium", "status": "failed"}, {"id": "3674", "difficulty": "hard", "status": "failed"}, {"id": "3731", "difficulty": "easy", "status": "failed"}, {"id": "3714", "difficulty": "medium", "status": "failed"}, {"id": "3737", "difficulty": "medium", "status": "failed"}, {"id": "3725", "difficulty": "hard", "status": "failed"}, {"id": "3704", "difficulty": "easy", "status": "failed"}, {"id": "3721", "difficulty": "medium", "status": "failed"}, {"id": "3751", "difficulty": "medium", "status": "failed"}, {"id": "3753", "difficulty": "easy", "status": "failed"}, {"id": "3754", "difficulty": "medium", "status": "failed"}, {"id": "3697", "difficulty": "hard", "status": "failed"}, {"id": "3748", "difficulty": "medium", "status": "failed"}, {"id": "3760", "difficulty": "medium", "status": "failed"}, {"id": "3696", "difficulty": "hard", "status": "failed"}, {"id": "3762", "difficulty": "hard", "status": "failed"}, {"id": "3709", "difficulty": "easy", "status": "failed"}, {"id": "3779", "difficulty": "medium", "status": "failed"}, {"id": "3771", "difficulty": "medium", "status": "failed"}, {"id": "3733", "difficulty": "hard", "status": "failed"}, {"id": "3768", "difficulty": "easy", "status": "failed"}, {"id": "3764", "difficulty": "medium", "status": "failed"}, {"id": "3781", "difficulty": "hard", "status": "failed"}, {"id": "3705", "difficulty": "easy", "status": "failed"}, {"id": "3786", "difficulty": "medium", "status": "failed"}, {"id": "3722", "difficulty": "medium", "status": "failed"}, {"id": "3770", "difficulty": "hard", "status": "failed"}, {"id": "3759", "difficulty": "medium", "status": "failed"}, {"id": "3791", "difficulty": "medium", "status": "failed"}, {"id": "3789", "difficulty": "hard", "status": "failed"}, {"id": "3788", "difficulty": "easy", "status": "failed"}, {"id": "3750", "difficulty": "medium", "status": "failed"}, {"id": "3795", "difficulty": "medium", "status": "failed"}, {"id": "3801", "difficulty": "hard", "status": "failed"}, {"id": "3817", "difficulty": "easy", "status": "failed"}, {"id": "3809", "difficulty": "medium", "status": "failed"}, {"id": "3794", "difficulty": "medium", "status": "failed"}, {"id": "3744", "difficulty": "hard", "status": "failed"}, {"id": "3832", "difficulty": "easy", "status": "failed"}, {"id": "3793", "difficulty": "medium", "status": "failed"}, {"id": "3717", "difficulty": "hard", "status": "failed"}, {"id": "3773", "difficulty": "easy", "status": "failed"}, {"id": "3777", "difficulty": "hard", "status": "failed"}, {"id": "3747", "difficulty": "easy", "status": "failed"}, {"id": "3687", "difficulty": "hard", "status": "failed"}, {"id": "3739", "difficulty": "hard", "status": "failed"}, {"id": "3736", "difficulty": "easy", "status": "failed"}, {"id": "3743", "difficulty": "medium", "status": "failed"}, {"id": "3701", "difficulty": "hard", "status": "failed"}, {"id": "3723", "difficulty": "easy", "status": "failed"}, {"id": "3763", "difficulty": "medium", "status": "failed"}, {"id": "3692", "difficulty": "hard", "status": "failed"}, {"id": "3778", "difficulty": "easy", "status": "failed"}, {"id": "3785", "difficulty": "medium", "status": "failed"}, {"id": "3776", "difficulty": "medium", "status": "failed"}, {"id": "3783", "difficulty": "hard", "status": "failed"}, {"id": "3799", "difficulty": "easy", "status": "failed"}, {"id": "3784", "difficulty": "hard", "status": "failed"}, {"id": "3811", "difficulty": "easy", "status": "failed"}, {"id": "3805", "difficulty": "medium", "status": "failed"}, {"id": "3765", "difficulty": "hard", "status": "failed"}];
+let F = 'all';
+function setF(f, btn) {
+  F = f;
+  document.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  draw();
+}
+function draw() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const rows = DATA.filter(r =>
+    (F === 'all' || r.status === F || r.difficulty === F) &&
+    r.id.toLowerCase().includes(q));
+  document.getElementById('tbl').innerHTML =
+    '<tr><th>problem</th><th>difficulty</th><th>result</th></tr>' +
+    rows.map(r =>
+      `<tr><td>${r.id}</td>` +
+      `<td class="${r.difficulty[0]}">${r.difficulty}</td>` +
+      `<td><span class="pill ${r.status === 'passed' ? 'P' : 'F'}">${r.status}</span></td></tr>`
+    ).join('') ||
+    '<tr><td colspan="3" style="color:#93a0c4">no matches</td></tr>';
+}
+draw();
+</script>
+</body>
+</html>

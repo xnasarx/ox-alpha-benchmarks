@@ -1,6 +1,6 @@
 story_id: e01s01
 title: "LCB baseline for ox-alpha"
-status: failing
+status: passing
 bcps: 4
 tasks:
   - id: 1
@@ -37,23 +37,23 @@ tasks:
     description: "LCB latest-window load check (prints problem count, records window id)"
     verify: "python scripts/lcb_load_check.py"
     risk: P1
-    status: failing
+    status: passing
     allure: { severity: high, categories: ["integration"] }
   - id: 7
     description: "Runner with checkpoint/resume + retry/backoff; sequential greedy n=1 generation"
     verify: "python -m pytest tests/test_resume.py -q"
     risk: P0
-    status: failing
+    status: passing
     allure: { severity: critical, categories: ["unit", "resilience"] }
   - id: 8
     description: "Full LCB run producing results/lcb/latest.json with pass@1"
     verify: "python -c \"import json; d=json.load(open('results/lcb/latest.json')); assert isinstance(d['pass@1'], float) and 0.0 <= d['pass@1'] <= 1.0\""
     risk: P0
-    status: failing
+    status: passing
     allure: { severity: critical, categories: ["e2e"] }
   - id: 9
     description: "Commit results batch to git"
     verify: "python -c \"import subprocess; out=subprocess.run(['git','status','--porcelain','results/'],capture_output=True,text=True).stdout.strip(); assert not out, out\""
     risk: P2
-    status: failing
+    status: passing
     allure: { severity: normal, categories: ["process"] }

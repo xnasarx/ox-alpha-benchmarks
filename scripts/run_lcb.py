@@ -9,12 +9,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from huggingface_hub import hf_hub_download  # noqa: E402
-from openai import OpenAI  # noqa: E402
+from huggingface_hub import hf_hub_download
+from openai import OpenAI
 
-from oxbench.config import load_settings  # noqa: E402
-from oxbench.lcb import problem_from_row  # noqa: E402
-from oxbench.runner import run_benchmark  # noqa: E402
+from oxbench.config import load_settings
+from oxbench.lcb import problem_from_row
+from oxbench.runner import run_benchmark
 
 ROOT = Path(__file__).resolve().parent.parent
 

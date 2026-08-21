@@ -5,9 +5,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from openai import OpenAI  # noqa: E402
+from openai import OpenAI
 
-from oxbench.config import load_settings  # noqa: E402
+from oxbench.config import load_settings
 
 
 def main() -> int:

@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from huggingface_hub import hf_hub_download  # noqa: E402
+from huggingface_hub import hf_hub_download
 
 FILES = ["test6.jsonl", "test5.jsonl", "test4.jsonl"]
 

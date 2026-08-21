@@ -1,13 +1,16 @@
 workflow_mode: solo-git
 session:
   started: "2026-08-21T00:00:00Z"
-active_flow: build_epic
+active_flow: release_branch
 active_epic_id: e01
 active_story_id: e01s01
 git:
-  branch: master
+  branch: feat/e01s01-lcb-baseline
   clean: false
 handoff:
-  next_skill: develop-tdd
+  next_skill: release-branch
 metrics:
   story_start: "2026-08-21T00:00:00Z"
+release:
+  ci_verified: false
+  note: "no CI workflows configured; verified via local preflight only"
