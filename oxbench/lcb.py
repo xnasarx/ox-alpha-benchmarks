@@ -18,8 +18,19 @@ class LCBProblem:
 def decode_tests(raw: str) -> list[dict]:
     if raw.strip().startswith("["):
         return json.loads(raw)
-    decoded = zlib.decompress(base64.b64decode(raw)).decode("utf-8")
-    return json.loads(decoded)
+    blob = zlib.decompress(base64.b64decode(raw))
+    try:
+        return json.loads(blob.decode("utf-8"))
+    except UnicodeDecodeError:
+        # Some releases store private tests as pickled lists (trusted upstream dataset)
+        import pickle
+
+        obj = pickle.loads(blob)
+        if isinstance(obj, bytes):
+            obj = obj.decode("utf-8")
+        if isinstance(obj, str):
+            return json.loads(obj)
+        return obj
 
 
 def problem_from_row(row: dict) -> LCBProblem:
