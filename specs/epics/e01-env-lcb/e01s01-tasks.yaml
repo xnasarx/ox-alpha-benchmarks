@@ -5,9 +5,9 @@ bcps: 4
 tasks:
   - id: 1
     description: "Resolve execution environment: install WSL Ubuntu, or validate native-Windows fallback and record decision"
-    verify: "python -c \"import subprocess; out=subprocess.run(['wsl','-l','-q'],capture_output=True).stdout.decode('utf-16-le',errors='ignore'); assert ('Ubuntu' in out) or open('specs/verifications/e01s01-native-fallback.md').exists()\""
+    verify: "python -c \"import subprocess, os; out=subprocess.run(['wsl','-l','-q'],capture_output=True).stdout.decode('utf-16-le',errors='ignore'); assert ('Ubuntu' in out) or os.path.exists('specs/verifications/e01s01-native-fallback.md')\""
     risk: P1
-    status: failing
+    status: passing
     allure: { severity: high, categories: ["infra"] }
   - id: 2
     description: "Clone upstream repos to D:/Projects/_upstream (SWE-bench, mini-swe-agent, LiveCodeBench)"
