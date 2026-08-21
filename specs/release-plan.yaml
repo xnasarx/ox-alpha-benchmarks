@@ -1,0 +1,14 @@
+release: v0.1.0
+epics:
+  - id: e01
+    slug: env-lcb
+    title: "Environment bring-up + LiveCodeBench baseline"
+    wsjf: 9
+  - id: e02
+    slug: swe-subset
+    title: "SWE-Bench Verified subset-50 evaluation"
+    wsjf: 7
+  - id: e03
+    slug: report
+    title: "Comparison report vs DeepSeek V4-Flash"
+    wsjf: 5

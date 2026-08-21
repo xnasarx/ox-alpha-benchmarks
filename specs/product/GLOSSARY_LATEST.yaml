@@ -1,0 +1,13 @@
+terms:
+  - term: "pass@1"
+    definition: "Fraction of problems solved on a single greedy generation attempt."
+  - term: "resolved"
+    definition: "SWE-Bench instance whose failing tests all pass after applying the model's patch."
+  - term: "rollout"
+    definition: "One agent session (mini-swe-agent) attempting one SWE-Bench instance."
+  - term: "trajectory"
+    definition: "Saved log of one rollout: prompts, tool calls, patches. Gitignored if it may contain secrets."
+  - term: "latest window"
+    definition: "The most recent LiveCodeBench release tag present in the dataset at run time; recorded in results metadata."
+  - term: "Think-Max / Non-Think"
+    definition: "DeepSeek V4-Flash reasoning modes; source of published baseline numbers we compare against."

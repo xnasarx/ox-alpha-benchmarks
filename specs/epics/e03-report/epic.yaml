@@ -1,0 +1,8 @@
+id: e03
+slug: report
+title: "Comparison report vs DeepSeek V4-Flash"
+stories:
+  - id: e03s01
+    title: "REPORT.md generation from results JSONs (planned; not yet detailed)"
+    bcps: 2
+    status: failing

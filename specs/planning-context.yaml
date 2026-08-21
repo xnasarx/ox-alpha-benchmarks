@@ -1,0 +1,25 @@
+# specs/planning-context.yaml — written by elaborate-spec; consumed by scope-work and slice-tasks
+feature_name: "ox-alpha-benchmarks"
+problem_statement: >
+  ox-alpha launched Aug 2026 with zero verified benchmark scores. This project
+  produces reproducible, independently-run numbers on LiveCodeBench (latest
+  window) and a SWE-Bench Verified subset of 50, using remote inference via
+  OpenRouter, and compares them against published DeepSeek V4-Flash baselines
+  (SWE-V 79.0%, LCB 91.6 Think-Max / 55.2 Non-Think).
+constraints:
+  - "Host: 8 GB RAM, i5, no GPU — inference remote only, grading --workers 1"
+  - "Every phase resumable per instance (checkpoints)"
+  - "Retry with backoff on rate limits; timeouts on all API/container steps"
+  - "Repo is PUBLIC — no secrets in any committed file"
+out_of_scope:
+  - "Full 500-instance SWE-Bench Verified run"
+  - "Other benchmarks beyond LCB + SWE-Bench"
+  - "Model training/fine-tuning"
+  - "CI-runner execution (local machine only)"
+key_decisions:
+  - decision: "LiveCodeBench latest release window (~100 problems), greedy n=1"
+    rationale: "Cheapest meaningful signal; full dataset unnecessary for baseline"
+  - decision: "SWE-Bench Verified seeded-random subset of 50 via mini-swe-agent"
+    rationale: "Fits 8 GB RAM and overnight runtime; resumable trajectories"
+  - decision: "Upstream harnesses cloned to D:/Projects/_upstream, never vendored"
+    rationale: "Keeps repo small; upstream stays pristine"

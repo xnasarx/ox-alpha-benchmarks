@@ -1,0 +1,13 @@
+workflow_mode: solo-git
+session:
+  started: "2026-08-21T00:00:00Z"
+active_flow: build_epic
+active_epic_id: e01
+active_story_id: e01s01
+git:
+  branch: master
+  clean: false
+handoff:
+  next_skill: develop-tdd
+metrics:
+  story_start: "2026-08-21T00:00:00Z"

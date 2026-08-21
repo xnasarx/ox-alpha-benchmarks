@@ -1,0 +1,8 @@
+id: e01
+slug: env-lcb
+title: "Environment bring-up + LiveCodeBench baseline"
+stories:
+  - id: e01s01
+    title: "LCB baseline for ox-alpha"
+    bcps: 4
+    status: failing

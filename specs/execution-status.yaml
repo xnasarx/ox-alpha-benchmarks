@@ -1,0 +1,2 @@
+stories:
+  e01s01: { status: failing, tasks_passing: 0, tasks_total: 9 }

@@ -1,0 +1,17 @@
+version: 0.1.0
+date: 2026-08-21
+in_scope:
+  - "Environment bring-up (WSL Ubuntu or validated native-Windows fallback)"
+  - "LiveCodeBench latest-window evaluation of ox-alpha (pass@1)"
+  - "SWE-Bench Verified 50-instance subset evaluation (% resolved)"
+  - "Comparison report vs DeepSeek V4-Flash published baselines"
+out_of_scope:
+  - "Full 500-instance SWE-Bench run"
+  - "Additional benchmarks"
+  - "Training/fine-tuning"
+  - "CI runners"
+success_criteria:
+  - "results/lcb/latest.json contains pass@1 for ~100 problems"
+  - "results/swe/subset50.json contains resolved fraction for 50 instances"
+  - "results/REPORT.md compares both against DeepSeek V4-Flash baselines"
+  - "All evidence committed and pushed to origin"

@@ -1,0 +1,8 @@
+id: e02
+slug: swe-subset
+title: "SWE-Bench Verified subset-50 evaluation"
+stories:
+  - id: e02s01
+    title: "Seeded-random 50-instance subset + mini-swe-agent rollouts + grading (planned; not yet detailed)"
+    bcps: 5
+    status: failing
