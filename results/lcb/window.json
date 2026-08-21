@@ -1,0 +1,18 @@
+{
+  "window": "release_v6",
+  "file": "test6.jsonl",
+  "num_problems": 175,
+  "columns": [
+    "contest_date",
+    "contest_id",
+    "difficulty",
+    "metadata",
+    "platform",
+    "private_test_cases",
+    "public_test_cases",
+    "question_content",
+    "question_id",
+    "question_title",
+    "starter_code"
+  ]
+}

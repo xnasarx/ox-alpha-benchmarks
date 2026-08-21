@@ -1,0 +1,31 @@
+story_id: e01s01
+verified_at: "2026-08-21T00:00:00Z"
+verifier: verify-work
+phases:
+  smoke:
+    passed: true
+    note: "smoke_ox_alpha.py live round-trip OK; full pipeline --limit 1 OK"
+  lint:
+    passed: true
+    command: "ruff check oxbench tests scripts"
+  tests:
+    passed: true
+    command: "python -m pytest tests/ -q"
+    count: "16 passed"
+  terminal_verdict:
+    command: "python scripts/run_lcb.py"
+    exit_code: 0
+    captured_at: "2026-08-21T00:00:00Z"
+    note: "Single full run — pass@1=0.28 solved=49/175; regenerated after id-collapse fix using cached checkpoint (zero extra API calls)"
+  manual:
+    steps:
+      - step: "Open results/report.html in browser"
+        expected: "Dashboard shows 28.0% hero stat, difficulty cards, comparison table, filterable problem table"
+        actual: "Rendered as specified; filters and search functional"
+        passed: true
+      - step: "Check README badges/table vs latest.json"
+        expected: "Numbers match raw data"
+        actual: "pass@1 0.28 / 49 of 175 consistent across README, report, JSON"
+        passed: true
+  gaps:
+    closed: true
