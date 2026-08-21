@@ -9,7 +9,7 @@
 ![window](https://img.shields.io/badge/LiveCodeBench-release__v6-f59e0b?style=for-the-badge&labelColor=0b1020)
 ![cost](https://img.shields.io/badge/inference_%24-0.00-22c55e?style=for-the-badge&labelColor=0b1020)
 
-🌐 **[Open the live dashboard →](https://xnasarx.github.io/ox-alpha-benchmarks/results/report.html)** · 📄 **[Raw HTML file](results/report.html)**
+🌐 **[Open the live dashboard →](https://xnasarx.github.io/ox-alpha-benchmarks/results/report.html)**
 
 </div>
 
