@@ -18,7 +18,7 @@
 ## 🏁 The headline
 
 > **ox-alpha scores 28.0% pass@1 (49/175) on LiveCodeBench release_v6**
-> — greedy decoding, single attempt, fully independent harness.
+> — greedy decoding, single attempt. No agents, no tools, no scaffold — the model's plain code answers, tested directly.
 
 | Model | LCB pass@1 | Source |
 |---|---:|:---|
@@ -26,17 +26,17 @@
 | DeepSeek V4-Flash · Think-Max | 91.6% | vendor-reported |
 | DeepSeek V4-Flash · Think-High | 88.4% | vendor-reported |
 | DeepSeek V4-Flash · Non-Think | 55.2% | vendor-reported |
-| **🟣 ox-alpha — this harness** | **28.0%** | **measured here** |
+| **🟣 ox-alpha — raw pass@1** | **28.0%** | **measured here** |
 
 <details>
 <summary><b>⚠️ Read before quoting these numbers together</b></summary>
 
-Vendor figures use each lab's own harness, prompt scaffolds and release windows.
-This repo uses its own minimal evaluator on `release_v6` only (greedy, n=1,
-20 s/test timeout). Cross-harness deltas of a few points are normal — but a
-**27-point gap to Flash Non-Think is far outside that band**. Under this
-harness, ox-alpha behaves like a much smaller model than the "frontier"
-positioning suggests. One measurement, honestly labeled.
+Vendor figures use each lab's own evaluation setup, prompt scaffolds and release
+windows. This repo runs its own minimal evaluation scripts on `release_v6` only
+(greedy, n=1, 20 s/test timeout). Cross-evaluation deltas of a few points are
+normal — but a **27-point gap to Flash Non-Think is far outside that band**.
+Under raw conditions, ox-alpha behaves like a much smaller model than the
+"frontier" positioning suggests. One measurement, honestly labeled.
 
 </details>
 
@@ -60,7 +60,7 @@ and **zero generation failures**: all 175 attempts produced executable code.
 | Decoding | greedy (`temperature=0`), single sample per problem |
 | Prompt | problem statement + starter code; *"return one ```python block"* |
 | Execution | fresh subprocess per test case, stdin/stdout compare (JSON-normalized) |
-| Functional tasks | stdin args parsed as JSON → `func_name(*args)` harness |
+| Functional tasks | stdin args parsed as JSON → `func_name(*args)` call wrapper |
 | Reliability | exponential backoff on API errors, per-problem checkpoint, resumable |
 | Hardware | i5 / 8 GB RAM / no GPU — inference 100% remote via OpenRouter |
 
@@ -99,7 +99,6 @@ Every run checkpoints to `results/lcb/ckpt.json` — interrupt and re-run freely
 - Evaluated **2026-08-21** against the free OpenRouter preview of `stealth/ox-alpha`
 - Model identity, size and training data are undisclosed by the provider
 - Private test cases are executed locally from the official LCB dataset
-- SWE-Bench evaluation was **planned but skipped** (scope cut — see `specs/epics/e02-swe-subset/`)
 
 <div align="center">
 <sub>Built with the bigpowers lifecycle · TDD'd evaluator (16 tests) · MIT-temperament: do what you want, cite honestly.</sub>

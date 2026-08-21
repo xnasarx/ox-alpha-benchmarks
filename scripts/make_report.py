@@ -21,7 +21,7 @@ COMPARISONS = [
     ("DeepSeek V4-Flash (Think-Max)", 91.6, "vendor-reported"),
     ("DeepSeek V4-Flash (Think-High)", 88.4, "vendor-reported"),
     ("DeepSeek V4-Flash (Non-Think)", 55.2, "vendor-reported"),
-    ("ox-alpha (this harness)", None, "measured"),
+    ("ox-alpha (raw, measured here)", None, "measured"),
 ]
 
 
@@ -185,12 +185,12 @@ def render(summary: dict, window: dict, diff: dict[str, str]) -> str:
 
   <div class="note">
     <strong>Reading this honestly.</strong> Vendor numbers come from each lab's own
-    harness and windows; ours is an independent minimal evaluator on release_v6
-    (greedy, single attempt, subprocess timeout 20 s/test). Cross-harness deltas of
+    evaluation setup and windows; ours is an independent minimal evaluator on release_v6
+    (greedy, single attempt, subprocess timeout 20 s/test). Cross-evaluation deltas of
     a few points are normal — treat this as one measurement, not ground truth.
   </div>
 
-  <footer>ox-alpha-benchmarks · harness source in <code>scripts/</code> and <code>oxbench/</code> · raw data in <code>results/lcb/latest.json</code></footer>
+  <footer>ox-alpha-benchmarks · evaluation scripts in <code>scripts/</code> and <code>oxbench/</code> · raw data in <code>results/lcb/latest.json</code></footer>
 </div>
 <script>
 const DATA = {items};
