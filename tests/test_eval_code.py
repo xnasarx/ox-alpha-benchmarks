@@ -30,7 +30,6 @@ def test_runtime_error_fails_not_crashes():
 
 
 def test_timeout_is_killed():
-    import sys
 
     prob = _prob([{"input": "", "output": "1\n"}])
     passed, _ = evaluate("import time; time.sleep(30)", prob, timeout_s=2)
@@ -61,11 +60,11 @@ def test_functional_style_call():
 
 
 def test_private_zlib_decoding():
-    from oxbench.lcb import decode_tests
-
     import base64
     import json
     import zlib
+
+    from oxbench.lcb import decode_tests
 
     payload = base64.b64encode(
         zlib.compress(json.dumps([{"input": "1\n", "output": "1\n"}]).encode())

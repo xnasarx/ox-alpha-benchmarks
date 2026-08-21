@@ -14,7 +14,7 @@ def _prob(pid):
 
 def test_completed_problems_are_skipped(tmp_path):
     ckpt = tmp_path / "ckpt.json"
-    ckpt.write_text('{"p1": {"passed": true}}')
+    ckpt.write_text('{"p1": {"status": "passed"}}')
     calls = []
 
     def gen(prob, settings):
