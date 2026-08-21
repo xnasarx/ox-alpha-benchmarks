@@ -84,3 +84,16 @@ def test_checkpoint_updated_after_each_problem(tmp_path):
 
     state = json.loads(ckpt.read_text())
     assert sorted(state.keys()) == ["p1", "p2"]
+
+
+def test_result_ids_are_not_collapsed_to_last_problem(tmp_path):
+    summary = run_benchmark(
+        [_prob("alpha"), _prob("beta"), _prob("gamma")],
+        generate=lambda prob, settings: "print(1)",
+        out_path=tmp_path / "out.json",
+        checkpoint_path=tmp_path / "ckpt.json",
+        on_sleep=lambda s: None,
+    )
+    ids = [r["question_id"] for r in summary["results"]]
+    assert ids == ["alpha", "beta", "gamma"]
+    assert len(set(ids)) == 3

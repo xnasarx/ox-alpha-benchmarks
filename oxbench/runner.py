@@ -43,7 +43,7 @@ def run_benchmark(
         checkpoint_path.write_text(json.dumps(done))
 
     results = [
-        {"question_id": pid, **done[str(p.question_id)]}
+        {"question_id": str(p.question_id), **done[str(p.question_id)]}
         for p in problems
         if str(p.question_id) in done
     ]
