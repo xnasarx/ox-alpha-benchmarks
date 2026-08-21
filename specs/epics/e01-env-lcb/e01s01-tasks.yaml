@@ -19,19 +19,19 @@ tasks:
     description: "Create venv + install deps (openai, pytest, ruff); upstream harness deps per repo"
     verify: "python -c \"import openai, pytest; assert True\""
     risk: P2
-    status: failing
+    status: passing
     allure: { severity: normal, categories: ["infra"] }
   - id: 4
     description: "Config module: model id, base URL, key loading from env/.env (never hardcoded)"
     verify: "python -m pytest tests/test_config.py -q"
     risk: P1
-    status: failing
+    status: passing
     allure: { severity: high, categories: ["unit"] }
   - id: 5
     description: "Smoke test ox-alpha via OpenRouter (one completion round-trip)"
     verify: "python scripts/smoke_ox_alpha.py"
     risk: P1
-    status: failing
+    status: passing
     allure: { severity: high, categories: ["integration"] }
   - id: 6
     description: "LCB latest-window load check (prints problem count, records window id)"
