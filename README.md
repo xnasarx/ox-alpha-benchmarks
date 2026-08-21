@@ -22,7 +22,7 @@
 
 | Model | LCB pass@1 | Source |
 |---|---:|:---|
-| DeepSeek V4-Pro-Max | 93.5% | vendor-reported |
+| DeepSeek V4-Pro | 93.5% | vendor-reported |
 | DeepSeek V4-Flash · Think-Max | 91.6% | vendor-reported |
 | DeepSeek V4-Flash · Think-High | 88.4% | vendor-reported |
 | DeepSeek V4-Flash · Non-Think | 55.2% | vendor-reported |
